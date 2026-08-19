@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videostabilizer-worker-cpu
+  namespace: videostabilizer
+  labels:
+    app: videostabilizer-worker-cpu
+    component: worker
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: videostabilizer-worker-cpu
+  template:
+    metadata:
+      labels:
+        app: videostabilizer-worker-cpu
+        component: worker
+    spec:
+      serviceAccountName: videostabilizer
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: worker
+          image: videostabilizer/worker-cpu:latest
+          imagePullPolicy: Always
+          command: ["python", "-m", "videostabilizer.worker", "cpu"]
+          envFrom:
+            - configMapRef:
+                name: videostabilizer-config
+            - secretRef:
+                name: videostabilizer-secrets
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          volumeMounts:
+            - name: videos
+              mountPath: /data/videos
+      volumes:
+        - name: videos
+          persistentVolumeClaim:
+            claimName: videostabilizer-videos

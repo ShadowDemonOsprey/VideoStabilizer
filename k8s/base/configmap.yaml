@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: videostabilizer-config
+  namespace: videostabilizer
+data:
+  ENVIRONMENT: "production"
+  DEBUG: "false"
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  API_WORKERS: "4"
+  MAX_CONCURRENT_JOBS: "10"
+  GPU_ENABLED: "true"
+  GPU_DEVICE_IDS: "0"
+  TENSORRT_ENABLED: "true"
+  TENSORRT_PRECISION: "fp16"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+  STORAGE_TYPE: "local"
+  STORAGE_LOCAL_PATH: "/data/videos"
+  MODELS_DIR: "/models"
+  DATABASE_POOL_SIZE: "20"
+  REDIS_MAX_CONNECTIONS: "50"
+  METRICS_ENABLED: "true"
+  METRICS_PORT: "9090"

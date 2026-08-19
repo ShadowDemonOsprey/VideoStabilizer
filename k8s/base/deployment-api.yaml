@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videostabilizer-api
+  namespace: videostabilizer
+  labels:
+    app: videostabilizer-api
+    component: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: videostabilizer-api
+  template:
+    metadata:
+      labels:
+        app: videostabilizer-api
+        component: api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+        prometheus.io/path: "/api/v1/metrics"
+    spec:
+      serviceAccountName: videostabilizer
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: api
+          image: videostabilizer/api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+              name: http
+            - containerPort: 9090
+              name: metrics
+          envFrom:
+            - configMapRef:
+                name: videostabilizer-config
+            - secretRef:
+                name: videostabilizer-secrets
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          volumeMounts:
+            - name: videos
+              mountPath: /data/videos
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: videos
+          persistentVolumeClaim:
+            claimName: videostabilizer-videos
+        - name: models
+          persistentVolumeClaim:
+            claimName: videostabilizer-models
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - videostabilizer-api
+                topologyKey: kubernetes.io/hostname

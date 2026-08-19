@@ -1,0 +1,99 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/
+models/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Docker
+docker-compose.override.yml
+
+# Kubernetes
+k8s/overlays/*/kustomization.yaml
+
+# Secrets
+*.pem
+*.key
+*.crt
+secrets.yaml
+
+# CI/CD
+.github/workflows/*.yml.bak
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / pytest
+__pycache__/
+.pytest_cache/
+
+# Sphinx documentation
+docs/_build/
+
+# pyenv
+.python-version
+
+# pdm
+.pdm.toml
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# pyre
+.pyre/

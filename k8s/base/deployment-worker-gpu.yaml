@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videostabilizer-worker-gpu
+  namespace: videostabilizer
+  labels:
+    app: videostabilizer-worker-gpu
+    component: worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: videostabilizer-worker-gpu
+  template:
+    metadata:
+      labels:
+        app: videostabilizer-worker-gpu
+        component: worker
+    spec:
+      serviceAccountName: videostabilizer
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: worker
+          image: videostabilizer/worker-gpu:latest
+          imagePullPolicy: Always
+          command: ["python", "-m", "videostabilizer.worker", "gpu"]
+          envFrom:
+            - configMapRef:
+                name: videostabilizer-config
+            - secretRef:
+                name: videostabilizer-secrets
+          resources:
+            requests:
+              cpu: "4"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "8"
+              memory: "16Gi"
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: videos
+              mountPath: /data/videos
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: videos
+          persistentVolumeClaim:
+            claimName: videostabilizer-videos
+        - name: models
+          persistentVolumeClaim:
+            claimName: videostabilizer-models
+      nodeSelector:
+        accelerator: nvidia-gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
