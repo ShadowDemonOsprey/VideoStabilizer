@@ -1,0 +1,86 @@
+{
+  "name": "Video Stabilizer",
+  "version": "1.0.0",
+  "description": "AI-powered video stabilization for DaVinci Resolve",
+  "author": "VideoStabilizer Team",
+  "website": "https://videostabilizer.ai",
+  "license": "MIT",
+  
+  "host": {
+    "name": "DaVinci Resolve",
+    "version": "18.0",
+    "apiVersion": "1.0"
+  },
+  
+  "entryPoint": "VideoStabilizer.py",
+  "icon": "icon.png",
+  
+  "ui": {
+    "type": "dockable",
+    "width": 380,
+    "height": 550,
+    "minWidth": 350,
+    "minHeight": 500
+  },
+  
+  "permissions": [
+    "project",
+    "timeline",
+    "clips",
+    "mediaPool",
+    "render",
+    "network"
+  ],
+  
+  "settings": {
+    "api_endpoint": {
+      "type": "string",
+      "default": "https://api.videostabilizer.ai",
+      "description": "API endpoint URL"
+    },
+    "api_key": {
+      "type": "string",
+      "default": "",
+      "description": "API authentication key",
+      "secure": true
+    },
+    "default_algorithm": {
+      "type": "enum",
+      "values": ["traditional", "hybrid", "raft", "stable_net", "difrint"],
+      "default": "hybrid",
+      "description": "Default stabilization algorithm"
+    },
+    "default_strength": {
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "description": "Default stabilization strength"
+    },
+    "output_codec": {
+      "type": "enum",
+      "values": ["h264", "h265", "prores", "dnxhr"],
+      "default": "prores",
+      "description": "Default output codec"
+    }
+  },
+  
+  "menuItems": [
+    {
+      "name": "Stabilize Selected Clips",
+      "action": "stabilize_selected",
+      "shortcut": "Ctrl+Shift+S",
+      "description": "Stabilize selected clips in timeline"
+    },
+    {
+      "name": "Stabilize Timeline",
+      "action": "stabilize_timeline",
+      "description": "Stabilize entire timeline"
+    },
+    {
+      "name": "Open Video Stabilizer Panel",
+      "action": "show_panel",
+      "shortcut": "Ctrl+Alt+S"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+    <name>Video Stabilizer</name>
+    <version>1.0.0</version>
+    <description>AI-powered video stabilization for Premiere Pro</description>
+    <author>VideoStabilizer Team</author>
+    <website>https://videostabilizer.ai</website>
+    
+    <entry-point>
+        <main>VideoStabilizer.jsx</main>
+    </entry-point>
+    
+    <host>
+        <name>Premiere Pro</name>
+        <version>23.0</version>
+    </host>
+    
+    <api-version>1.0</api-version>
+    
+    <ui>
+        <type>panel</type>
+        <width>400</width>
+        <height>600</width>
+        <min-width>350</min-width>
+        <min-height>500</min-height>
+    </ui>
+    
+    <permissions>
+        <permission>project</permission>
+        <permission>sequences</permission>
+        <permission>clips</permission>
+        <permission>files</permission>
+        <permission>network</permission>
+    </permissions>
+    
+    <settings>
+        <setting key="api_endpoint" type="string" default="https://api.videostabilizer.ai" />
+        <setting key="api_key" type="secure_string" default="" />
+        <setting key="default_algorithm" type="enum" values="traditional,hybrid,raft,stable_net" default="hybrid" />
+        <setting key="default_strength" type="float" min="0" max="1" default="0.8" />
+    </settings>
+</plugin>

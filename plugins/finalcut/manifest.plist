@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>ai.videostabilizer.finalcut</string>
+    <key>CFBundleName</key>
+    <string>Video Stabilizer</string>
+    <key>CFBundleVersion</key>
+    <string>1.0.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>XPC!</string>
+    <key>CFBundleExecutable</key>
+    <string>VideoStabilizer</string>
+    <key>CFBundleIconFile</key>
+    <string>icon</string>
+    
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.FinalCutPro.effect</string>
+        <key>NSExtensionPrincipalClass</key>
+        <string>VideoStabilizerEffect</string>
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <key>FCCategory</key>
+            <string>Video</string>
+            <key>FCEffectType</key>
+            <string>Stabilization</string>
+            <key>FCSupportedPixelFormats</key>
+            <array>
+                <string>422v</string>
+                <string>4444</string>
+            </array>
+        </dict>
+    </dict>
+    
+    <key>VideoStabilizerSettings</key>
+    <dict>
+        <key>api_endpoint</key>
+        <string>https://api.videostabilizer.ai</string>
+        <key>default_algorithm</key>
+        <string>hybrid</string>
+        <key>default_strength</key>
+        <real>0.8</real>
+    </dict>
+</dict>
+</plist>
